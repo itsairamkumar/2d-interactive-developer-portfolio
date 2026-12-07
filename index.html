@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>A Sairam Kumar Patro - 2D Spatial Interactive Journey Portfolio</title>
+  <meta name="description" content="2D Spatial Interactive Portfolio of A Sairam Kumar Patro - IT Infrastructure & Operations Leader, Software Developer, Database Architect & Cyber Defender (11 Years Experience)." />
+  <meta name="theme-color" content="#B91C1C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="A Sairam Kumar Patro - 2D Spatial Portfolio" />
+  <meta property="og:description" content="Owning problems from the server room to the final client report-explore 11 years of IT operations, software engineering, 18 databases, cloud & cyber defence on a 2D spatial map." />
+  <meta property="og:type" content="website" />
+
+  <!-- PWA Manifest & Icon -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+
+  <!-- Optional progressive enhancement for Inter font; gracefully falls back to system-ui offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/sairam.css" />
+
+</head>
+<body class="is-entering">
+
+  <!-- ========================================================================
+       FIXED HUD CHROME (TOP BAR, RADAR MINI-MAP, EDGE ARROWS, BOTTOM DOCK)
+       ======================================================================== -->
+  <header id="top-left-hud" aria-label="Spatial Controls">
+    <button type="button" class="hud-pill brand-badge" data-nav="0,0" title="Return to Center Command Hub [0, 0]">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="brand-title-text">SAIRAM PATRO</span>
+      <span class="coord-tag" id="hud-coord">[ 0, 0 ]</span>
+    </button>
+
+    <button type="button" class="hud-pill hud-icon-btn" id="theme-toggle" aria-label="Toggle Dark or Light Editorial Mode" title="Toggle Dark/Light Editorial Mode">
+      <span id="theme-icon" aria-hidden="true">◐</span>
+      <span id="theme-label">Dark</span>
+    </button>
+
+    <button type="button" class="hud-pill hud-icon-btn" id="sfx-toggle" aria-pressed="true" aria-label="Toggle subtle UI click sound effects" title="Toggle soft UI sound effects">
+      <span id="sfx-icon" aria-hidden="true">♪</span>
+      <span id="sfx-label">SFX On</span>
+    </button>
+
+    <button type="button" class="hud-pill hud-icon-btn" id="tour-toggle" aria-pressed="false" aria-label="Play Guided 2D Spatial Auto-Tour" title="Guided 2D Spatial Auto-Tour">
+      <span id="tour-icon" aria-hidden="true">▶</span>
+      <span id="tour-label">Tour</span>
+    </button>
+
+    <button type="button" class="hud-pill hud-icon-btn" id="cmd-open-btn" aria-label="Open Spatial Command Palette (Ctrl+K or /)" title="Search & Quick Jump (Ctrl+K or /)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Jump</span>
+      <span class="coord-tag" style="font-size:10px;">⌘K</span>
+    </button>
+  </header>
+
+  <div id="tour-progress" aria-hidden="true"></div>
+
+  <!-- Live 2D Radar Mini-Map -->
+  <aside id="radar-minimap" class="hud-pill" aria-label="Live 2D Spatial Radar Mini-Map">
+    <svg class="radar-svg" viewBox="0 0 100 100" role="img" aria-label="5-Node Spatial Map">
+      <!-- Circuit lines from Center (50,50) to 4 cardinal nodes -->
+      <line id="radar-line-left"  class="radar-link" x1="50" y1="50" x2="18" y2="50" />
+      <line id="radar-line-right" class="radar-link" x1="50" y1="50" x2="82" y2="50" />
+      <line id="radar-line-up"    class="radar-link" x1="50" y1="50" x2="50" y2="18" />
+      <line id="radar-line-down"  class="radar-link" x1="50" y1="50" x2="50" y2="82" />
+
+      <!-- Clickable Coordinate Nodes -->
+      <g class="radar-node-btn is-active" data-nav="0,0" tabindex="0" role="button" aria-label="Jump to Center Hub [0, 0]">
+        <circle class="radar-active-ring" cx="50" cy="50" r="8" />
+        <circle class="radar-node-dot" cx="50" cy="50" r="6" />
+        <title>Hub [0, 0]</title>
+      </g>
+      <g class="radar-node-btn" data-nav="-1,0" tabindex="0" role="button" aria-label="Jump to Ops & CBT Roots [-1, 0]">
+        <circle class="radar-active-ring" cx="18" cy="50" r="8" />
+        <circle class="radar-node-dot" cx="18" cy="50" r="5.5" />
+        <title>Ops &amp; CBT Roots [-1, 0]</title>
+      </g>
+      <g class="radar-node-btn" data-nav="1,0" tabindex="0" role="button" aria-label="Jump to Software, 18 DBs & Defence [+1, 0]">
+        <circle class="radar-active-ring" cx="82" cy="50" r="8" />
+        <circle class="radar-node-dot" cx="82" cy="50" r="5.5" />
+        <title>Dev, DB &amp; Security [+1, 0]</title>
+      </g>
+      <g class="radar-node-btn" data-nav="0,1" tabindex="0" role="button" aria-label="Jump to Cloud, Analytics & Education [0, +1]">
+        <circle class="radar-active-ring" cx="50" cy="18" r="8" />
+        <circle class="radar-node-dot" cx="50" cy="18" r="5.5" />
+        <title>Cloud, Analytics &amp; Edu [0, +1]</title>
+      </g>
+      <g class="radar-node-btn" data-nav="0,-1" tabindex="0" role="button" aria-label="Jump to Builder Lab & Contact [0, -1]">
+        <circle class="radar-active-ring" cx="50" cy="82" r="8" />
+        <circle class="radar-node-dot" cx="50" cy="82" r="5.5" />
+        <title>Builder Lab &amp; Contact [0, -1]</title>
+      </g>
+    </svg>
+    <div class="radar-footer">
+      <span id="radar-name">HUB</span>
+      <span id="radar-explored" title="Coordinates explored">1/5</span>
+      <span id="radar-coord">[0,0]</span>
+    </div>
+  </aside>
+
+  <!-- Floating Directional HUD Buttons -->
+  <button type="button" id="edge-up" class="hud-pill edge-hud edge-hud--up" aria-label="Navigate Up">
+    <span class="edge-arrow">↑</span>
+    <span class="edge-label">Cloud, Analytics &amp; Edu</span>
+  </button>
+
+  <button type="button" id="edge-down" class="hud-pill edge-hud edge-hud--down" aria-label="Navigate Down">
+    <span class="edge-arrow">↓</span>
+    <span class="edge-label">Builder Lab &amp; Contact</span>
+  </button>
+
+  <button type="button" id="edge-left" class="hud-pill edge-hud edge-hud--left" aria-label="Navigate Left">
+    <span class="edge-arrow">←</span>
+    <span class="edge-text edge-label">Ops &amp; CBT Roots</span>
+  </button>
+
+  <button type="button" id="edge-right" class="hud-pill edge-hud edge-hud--right" aria-label="Navigate Right">
+    <span class="edge-label">Dev, DB &amp; Security</span>
+    <span class="edge-arrow">→</span>
+  </button>
+
+  <!-- Bottom Quick-Jump Node Dock & Keyboard Shortcut Hint Bar -->
+  <footer id="bottom-hud" aria-label="Quick-Jump Node Dock">
+    <nav class="hud-pill node-dock">
+      <button type="button" class="dock-btn" data-nav="-1,0">
+        <span class="dock-coord">[-1,0]</span>
+        <span>Ops</span>
+      </button>
+      <button type="button" class="dock-btn" data-nav="0,1">
+        <span class="dock-coord">[0,+1]</span>
+        <span>Cloud</span>
+      </button>
+      <button type="button" class="dock-btn is-active" data-nav="0,0">
+        <span class="dock-coord">[0,0]</span>
+        <span>Hub</span>
+      </button>
+      <button type="button" class="dock-btn" data-nav="1,0">
+        <span class="dock-coord">[+1,0]</span>
+        <span>Dev &amp; DB</span>
+      </button>
+      <button type="button" class="dock-btn" data-nav="0,-1">
+        <span class="dock-coord">[0,-1]</span>
+        <span>Lab &amp; Connect</span>
+      </button>
+    </nav>
+    <div class="hint-bar">← ↑ ↓ → or Drag · Wheel · Ctrl+K Search · Home/Esc: Hub</div>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Editorial Command Palette (Ctrl+K / Cmd+K / '/') -->
+  <div id="cmd-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmd-input" aria-hidden="true">
+    <div id="cmd-palette">
+      <div class="cmd-input-row">
+        <svg class="cmd-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmd-input" type="text" autocomplete="off" placeholder="Search skills, roles, projects (e.g. ransomware, SQL, Power BI) or jump…" />
+        <span class="cmd-kbd">ESC</span>
+      </div>
+      <div id="cmd-results" role="listbox"></div>
+      <div class="cmd-footer">
+        <span>↑↓ Navigate · Enter Select</span>
+        <span>5 Spatial Nodes · Full Resume Index</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       LOCKED 100vw x 100vh VIEWPORT + PARALLAX + 300vw x 300vh SPATIAL CANVAS
+       ======================================================================== -->
+  <main id="viewport">
+    <div id="parallax-bg" aria-hidden="true"></div>
+
+    <div id="spatial-canvas">
+      <!-- Animated SVG Route Paths radiating from Center Hub (1500, 1500) -->
+      <svg id="canvas-routes" viewBox="0 0 3000 3000" preserveAspectRatio="none" aria-hidden="true">
+        <circle cx="1500" cy="1500" r="240" fill="none" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="6 8" />
+        <circle cx="1500" cy="1500" r="380" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.6" />
+
+        <!-- Base Tracks -->
+        <line class="route-track" x1="1500" y1="1500" x2="500"  y2="1500" />
+        <line class="route-track" x1="1500" y1="1500" x2="2500" y2="1500" />
+        <line class="route-track" x1="1500" y1="1500" x2="1500" y2="500"  />
+        <line class="route-track" x1="1500" y1="1500" x2="1500" y2="2500" />
+
+        <!-- Animated Crimson Signal Paths -->
+        <line id="route-left"  class="route-pulse" x1="1500" y1="1500" x2="500"  y2="1500" />
+        <line id="route-right" class="route-pulse" x1="1500" y1="1500" x2="2500" y2="1500" />
+        <line id="route-up"    class="route-pulse" x1="1500" y1="1500" x2="1500" y2="500"  />
+        <line id="route-down"  class="route-pulse" x1="1500" y1="1500" x2="1500" y2="2500" />
+
+        <!-- Travelling Crimson Telemetry Beacons -->
+        <circle r="4.5" fill="var(--crimson)" opacity="0.85">
+          <animate attributeName="cx" values="1500;500" dur="3.4s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="1500;1500" dur="3.4s" repeatCount="indefinite" />
+        </circle>
+        <circle r="4.5" fill="var(--crimson)" opacity="0.85">
+          <animate attributeName="cx" values="1500;2500" dur="3.4s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="1500;1500" dur="3.4s" repeatCount="indefinite" />
+        </circle>
+        <circle r="4.5" fill="var(--crimson)" opacity="0.85">
+          <animate attributeName="cx" values="1500;1500" dur="3.4s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="1500;500" dur="3.4s" repeatCount="indefinite" />
+        </circle>
+        <circle r="4.5" fill="var(--crimson)" opacity="0.85">
+          <animate attributeName="cx" values="1500;1500" dur="3.4s" repeatCount="indefinite" />
+          <animate attributeName="cy" values="1500;2500" dur="3.4s" repeatCount="indefinite" />
+        </circle>
+
+        <!-- Mid-transit Waypoint Labels -->
+        <text class="route-axis-label" x="1000" y="1484" text-anchor="middle">← X: -1 · OPS &amp; CBT ROOTS</text>
+        <text class="route-axis-label" x="2000" y="1484" text-anchor="middle">X: +1 · DEV, DB &amp; DEFENCE →</text>
+        <text class="route-axis-label" x="1518" y="1000">↑ Y: +1 · CLOUD &amp; ANALYTICS</text>
+        <text class="route-axis-label" x="1518" y="2000">↓ Y: -1 · BUILDER LAB &amp; CONNECT</text>
+      </svg>
+
+      <!-- ====================================================================
+           CENTER NODE [0, 0] - COMMAND HUB (LANDING SCREEN)
+           ==================================================================== -->
+      <section class="spatial-node node-center is-current" data-coord="0,0" aria-label="Center Node Command Hub">
+        <article class="node-shell">
+          <div class="node-eyebrow">[ 0, 0 ] // COMMAND HUB</div>
+
+          <div class="hub-header">
+            <div class="avatar-stage">
+              <div class="avatar-radar-sweep" aria-hidden="true"></div>
+              <div class="avatar-orbit" aria-hidden="true"></div>
+              <div class="avatar-frame" id="avatar-frame">
+                <img
+                  src="avatar.jpg"
+                  alt="A Sairam Kumar Patro - Anime Character Avatar"
+                  onerror="this.parentElement.classList.add('is-fallback')"
+                />
+                <!-- Clean editorial anime-inspired SVG fallback if avatar.jpg is absent -->
+                <div class="avatar-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" width="100%" height="100%">
+                    <defs>
+                      <linearGradient id="crimsonAura" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#B91C1C" stop-opacity="0.45" />
+                        <stop offset="100%" stop-color="#121212" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="120" height="120" fill="#121212" />
+                    <circle cx="60" cy="60" r="54" fill="url(#crimsonAura)" />
+                    <!-- Stylized Anime Hair & Shoulders Silhouette -->
+                    <path d="M24 114 C28 88, 42 82, 60 82 C78 82, 92 88, 96 114 Z" fill="#1F1F24" stroke="#B91C1C" stroke-width="1.5" />
+                    <path d="M40 50 C40 31, 80 31, 80 50 C80 67, 71 78, 60 78 C49 78, 40 67, 40 50 Z" fill="#F4F4F5" />
+                    <path d="M35 48 C35 25, 86 22, 85 49 C80 39, 73 36, 65 42 C58 35, 48 38, 42 48 Z" fill="#18181B" />
+                    <!-- Sharp Editorial Visor / Eyes Accent -->
+                    <path d="M46 53 L55 54 M65 54 L74 53" stroke="#121212" stroke-width="2.4" stroke-linecap="round" />
+                    <circle cx="51" cy="54" r="1.6" fill="#B91C1C" />
+                    <circle cx="69" cy="54" r="1.6" fill="#B91C1C" />
+                    <path d="M55 66 Q60 69 65 66" fill="none" stroke="#121212" stroke-width="1.8" stroke-linecap="round" />
+                    <text x="60" y="106" text-anchor="middle" font-family="'Times New Roman', serif" font-size="11" font-weight="700" fill="#FFFFFF" letter-spacing="2">SAIRAM</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h1 class="hub-headline">A Sairam Kumar Patro</h1>
+              <p class="hub-subtitle">IT Infrastructure &amp; Operations Leader → Software Developer, Database Architect &amp; Cyber Defender (11 Years Experience)</p>
+              <div class="hub-role-ticker" aria-live="polite">
+                <span class="pulse-dot" style="width:6px;height:6px;" aria-hidden="true"></span>
+                <span>ACTIVE MODE:</span>
+                <span class="hub-role-morph" id="hub-role-morph">IT Infrastructure &amp; CBT Operations Leader</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="hub-bio">
+            IT professional with ~11 years of experience running IT infrastructure, operations teams, and large computer-based examinations for Central Government and private clients. Since December 2024, transitioned into software development and database engineering-rebuilding a 10-year-old application interface, architecting databases for ~18 departments, and investigating a ransomware incident. Comfortable owning a problem from the server room to the final client report, alongside senior management, project managers, and department heads.
+          </p>
+
+          <div class="signpost-grid" aria-label="Directional Radar Signposts">
+            <button type="button" class="signpost-btn" data-nav="-1,0" data-dir="left">
+              <div class="signpost-main">
+                <span class="signpost-label">← LEFT: Ops &amp; CBT Roots</span>
+                <span class="signpost-meta">10–15 Live Exam Centres · Dec 2015 – Nov 2024</span>
+              </div>
+              <span class="signpost-coord">[-1, 0]</span>
+            </button>
+
+            <button type="button" class="signpost-btn" data-nav="1,0" data-dir="right">
+              <div class="signpost-main">
+                <span class="signpost-label">→ RIGHT: Dev, DB &amp; Security Pivot</span>
+                <span class="signpost-meta">18 Databases · Ransomware Defence · Dec 2024+</span>
+              </div>
+              <span class="signpost-coord">[+1, 0]</span>
+            </button>
+
+            <button type="button" class="signpost-btn" data-nav="0,1" data-dir="up">
+              <div class="signpost-main">
+                <span class="signpost-label">↑ UP: Cloud, Analytics &amp; Education</span>
+                <span class="signpost-meta">MCA Cloud · Forage Tata iQ · Tech Matrix</span>
+              </div>
+              <span class="signpost-coord">[0, +1]</span>
+            </button>
+
+            <button type="button" class="signpost-btn" data-nav="0,-1" data-dir="down">
+              <div class="signpost-main">
+                <span class="signpost-label">↓ DOWN: Builder Lab &amp; Contact</span>
+                <span class="signpost-meta">Independent Builds · Resume PDF · Direct Connect</span>
+              </div>
+              <span class="signpost-coord">[0, -1]</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ====================================================================
+           LEFT NODE [-1, 0] - THE GROUND & CBT OPS ERA (DEC 2015 – NOV 2024)
+           ==================================================================== -->
+      <section class="spatial-node node-left" data-coord="-1,0" aria-label="Left Node Operations and CBT Era">
+        <article class="node-shell">
+          <div class="node-eyebrow">[-1, 0] // DEC 2015 – NOV 2024</div>
+          <h2 class="node-title">The Ground &amp; CBT Ops Era</h2>
+          <div class="node-role-pill">
+            Senior Executive – IT Operations, Infrastructure &amp; Examination Management | Eduquity Career Technologies Pvt. Ltd. | Bhubaneswar, Odisha, India
+          </div>
+
+          <div class="metrics-row">
+            <div class="metric-card">
+              <div class="metric-value"><span data-count-range="10,15">10–15</span> Simultaneous</div>
+              <div class="metric-label">CBT Exam Centres Under Tight Timelines</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">~<span data-count="11">11</span> Years</div>
+              <div class="metric-label">IT Infrastructure &amp; Operations Leadership</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">Automated System</div>
+              <div class="metric-label">Workforce Attendance &amp; Monitoring</div>
+            </div>
+          </div>
+
+          <div class="cbt-telemetry-strip" aria-hidden="true">
+            <span>Multi-City CBT Sync // 10–15 Live Exam Centres</span>
+            <div class="cbt-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="dossier-grid">
+            <div class="dossier-block">
+              <h3 class="dossier-heading"><span class="dossier-index">01</span>IT Operations &amp; Ground-Level Management</h3>
+              <ul class="dossier-list">
+                <li>Ran day-to-day IT and operations independently, including on-ground work, manpower planning, and resource allocation.</li>
+                <li>Led operational teams and kept assigned work on track.</li>
+                <li>Designed and put in place an automated attendance system that improved workforce monitoring and efficiency.</li>
+                <li>Worked with senior management, project managers, department heads, and higher authorities, keeping technical teams, operational teams, and management in step.</li>
+                <li>Handled escalations and found practical fixes for critical issues.</li>
+              </ul>
+            </div>
+
+            <div class="dossier-block">
+              <h3 class="dossier-heading"><span class="dossier-index">02</span>Computer-Based Examination (CBT) Operations &amp; Support</h3>
+              <ul class="dossier-list">
+                <li>Gave technical support for computer-based examinations, covering about 10 to 15 centres at the same time under tight exam timelines.</li>
+                <li>Troubleshooted remotely, guided centre staff, and managed escalations.</li>
+                <li>Travelled to several cities to conduct and manage exams, including Central Government recruitment exams and private institutional CBT exams.</li>
+                <li>Supported exam infrastructure, centre readiness, and system availability so exams ran without interruption.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ====================================================================
+           RIGHT NODE [+1, 0] - SOFTWARE, 18 DATABASES & RANSOMWARE DEFENCE
+           ==================================================================== -->
+      <section class="spatial-node node-right" data-coord="1,0" aria-label="Right Node Software, 18 Databases and Ransomware Defence">
+        <article class="node-shell">
+          <div class="node-eyebrow">[+1, 0] // DEC 2024 – PRESENT</div>
+          <h2 class="node-title">Software, 18 Databases &amp; Ransomware Defence</h2>
+          <div class="node-role-pill">
+            Software Support, Development &amp; Database Management | Eduquity Career Technologies Pvt. Ltd. | Bhubaneswar, Odisha, India
+          </div>
+
+          <div class="metrics-row metrics-row--four">
+            <div class="metric-card">
+              <div class="metric-value"><span data-count="10">10</span>-Year-Old App</div>
+              <div class="metric-label">UI &amp; Reporting Modernised</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">~<span data-count="18">18</span> Departments</div>
+              <div class="metric-label">Databases Built &amp; Run Independently</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">1 Day → ~1 Hour</div>
+              <div class="metric-label">Manual Reporting Turnaround</div>
+              <div class="compress-meter" aria-hidden="true"><div class="compress-fill"></div></div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">3 Done · 2 Active</div>
+              <div class="metric-label">Exam &amp; Project Sessions Delivered</div>
+            </div>
+          </div>
+
+          <div class="focus-filter-bar" aria-label="Filter spotlight domain">
+            <button type="button" class="focus-pill is-active" data-focus="all">All Pillars</button>
+            <button type="button" class="focus-pill" data-focus="software">Software Modernisation</button>
+            <button type="button" class="focus-pill" data-focus="database">18 Databases</button>
+            <button type="button" class="focus-pill" data-focus="ransomware">Ransomware Defence</button>
+            <button type="button" class="focus-pill" data-focus="architecture">Architecture &amp; Ops</button>
+          </div>
+
+          <div class="dossier-grid" id="right-dossier-grid">
+            <div class="dossier-block spotlight-card" data-pillar="software">
+              <h3 class="dossier-heading"><span class="dossier-index">01</span>Software Development &amp; Modernisation</h3>
+              <ul class="dossier-list">
+                <li>Moved from IT operations into software development and support after a ransomware incident created new recovery and development needs.</li>
+                <li>Rebuilt the user interface and reporting modules of a software application in use for ~10 years, making it easier to use and more capable.</li>
+                <li>Rolled out the new interface and reports to multiple departments, building custom reports to match each client's and department's needs.</li>
+                <li>Built reports that cut a full day of manual reporting down to about an hour.</li>
+                <li>Contributed to ~3 completed examination/project sessions (2 more in progress); suggested and delivered new client-requested features with PM approval.</li>
+              </ul>
+            </div>
+
+            <div class="dossier-block spotlight-card" data-pillar="database">
+              <h3 class="dossier-heading"><span class="dossier-index">02</span>Database Administration</h3>
+              <ul class="dossier-list">
+                <li>Designed and created databases for about 18 departments and handled the setup and day-to-day running independently.</li>
+                <li>Managed database structures, user accounts, and access permissions, working with each department to understand what data they needed.</li>
+                <li>Kept data organised and accessible so departments could report from it reliably.</li>
+              </ul>
+            </div>
+
+            <div class="dossier-block spotlight-card" data-pillar="ransomware">
+              <h3 class="dossier-heading"><span class="dossier-index">03</span>Ransomware Incident Investigation</h3>
+              <ul class="dossier-list">
+                <li>Took part in recovery and investigation work after a ransomware incident, tracing the likely source, entry point, and method of attack from available evidence.</li>
+                <li>Reviewed system and technical data for the investigation and contributed to rebuilding infrastructure and keeping operations running.</li>
+                <li>Pointed out ways to strengthen system architecture and security practices.</li>
+              </ul>
+            </div>
+
+            <div class="dossier-block spotlight-card" data-pillar="architecture">
+              <h3 class="dossier-heading"><span class="dossier-index">04</span>Software Architecture &amp; Technical Operations</h3>
+              <ul class="dossier-list">
+                <li>Working knowledge of software architecture, application design, UI development, and implementation.</li>
+                <li>Supported software deployment and technical support across departments while carrying development work alongside operational duties.</li>
+                <li>Handled several technical responsibilities independently, in coordination with project management and stakeholders.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ====================================================================
+           UP NODE [0, +1] - CLOUD MASTERY, DATA ANALYTICS & ACADEMICS
+           ==================================================================== -->
+      <section class="spatial-node node-up" data-coord="0,1" aria-label="Up Node Cloud Mastery, Data Analytics and Academics">
+        <article class="node-shell">
+          <div class="node-eyebrow">[0, +1] // ACADEMICS, SIMULATIONS &amp; CORE TECHNICAL SKILLS</div>
+          <h2 class="node-title">Cloud Mastery, Data Analytics &amp; Academics</h2>
+
+          <div class="up-layout">
+            <div>
+              <div class="section-kicker">Education Timeline</div>
+              <div class="timeline-list">
+                <div class="timeline-item">
+                  <div class="timeline-head">
+                    <span class="timeline-title">MCA in Cloud Computing</span>
+                    <span class="timeline-date">2024 – 2026</span>
+                  </div>
+                  <div class="timeline-org">Manipal University, Jaipur</div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-head">
+                    <span class="timeline-title">BCA in Information Technology</span>
+                    <span class="timeline-date">2012 – 2015</span>
+                  </div>
+                  <div class="timeline-org">Berhampur University, Odisha</div>
+                </div>
+              </div>
+
+              <div class="section-kicker">Internship &amp; Simulations</div>
+              <div class="timeline-list" style="margin-bottom: 0;">
+                <div class="timeline-item">
+                  <div class="timeline-head">
+                    <span class="timeline-title">SQL Database Intern</span>
+                    <span class="timeline-date">Feb 2025 – Apr 2025</span>
+                  </div>
+                  <div class="timeline-org">Brainwave Matrix Solutions (Remote)</div>
+                  <p class="timeline-desc">Designed and optimised MySQL database schemas using reverse engineering and developed normalised ER diagrams. Performed SQL query tuning, backup and restore operations, and troubleshooting using MySQL Workbench.</p>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-head">
+                    <span class="timeline-title">Tata iQ Data Analytics Job Simulation</span>
+                    <span class="timeline-date">May 2026</span>
+                  </div>
+                  <div class="timeline-org">Forage</div>
+                  <p class="timeline-desc">Conducted exploratory data analysis to assess data quality and identify customer delinquency risk indicators.</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-kicker">Core Technical Skills (All 5 Domains)</div>
+              <div class="tech-matrix">
+                <div class="tech-group">
+                  <div class="tech-group-title"><span></span>IT Infrastructure &amp; System Administration</div>
+                  <div class="chip-wrap">
+                    <span class="chip">Windows Server Administration</span>
+                    <span class="chip">Active Directory</span>
+                    <span class="chip">IIS Management</span>
+                    <span class="chip">VMware</span>
+                    <span class="chip">Linux Administration</span>
+                    <span class="chip">FTP Management</span>
+                    <span class="chip">Network Administration</span>
+                    <span class="chip">Firewall Administration (SonicWall)</span>
+                  </div>
+                </div>
+
+                <div class="tech-group">
+                  <div class="tech-group-title"><span></span>Database Administration</div>
+                  <div class="chip-wrap">
+                    <span class="chip">Microsoft SQL Server (2008 R2–2019)</span>
+                    <span class="chip">SQL Server Management Studio (SSMS)</span>
+                    <span class="chip">MySQL</span>
+                    <span class="chip">Oracle Database</span>
+                    <span class="chip">Database Design &amp; Management</span>
+                    <span class="chip">Backup &amp; Recovery</span>
+                    <span class="chip">Database Security &amp; User Management</span>
+                    <span class="chip">Query Optimisation</span>
+                  </div>
+                </div>
+
+                <div class="tech-group">
+                  <div class="tech-group-title"><span></span>Software Development</div>
+                  <div class="chip-wrap">
+                    <span class="chip">C#</span>
+                    <span class="chip">.NET Framework</span>
+                    <span class="chip">ASP.NET</span>
+                    <span class="chip">SQL Development</span>
+                    <span class="chip">HTML</span>
+                    <span class="chip">CSS</span>
+                    <span class="chip">JavaScript</span>
+                    <span class="chip">Software UI Development</span>
+                    <span class="chip">Application Support &amp; Maintenance</span>
+                  </div>
+                </div>
+
+                <div class="tech-group">
+                  <div class="tech-group-title"><span></span>Data Analytics &amp; Reporting</div>
+                  <div class="chip-wrap">
+                    <span class="chip">Microsoft Excel</span>
+                    <span class="chip">Google Sheets</span>
+                    <span class="chip">Power BI</span>
+                    <span class="chip">Looker Studio</span>
+                    <span class="chip">Data Analysis</span>
+                    <span class="chip">Dashboard Development</span>
+                    <span class="chip">Automated Reporting</span>
+                    <span class="chip">Operational MIS Reporting</span>
+                  </div>
+                </div>
+
+                <div class="tech-group">
+                  <div class="tech-group-title"><span></span>IT Operations &amp; Management</div>
+                  <div class="chip-wrap">
+                    <span class="chip">IT Operations Management</span>
+                    <span class="chip">Manpower Management</span>
+                    <span class="chip">Resource Allocation</span>
+                    <span class="chip">CBT Examination Management</span>
+                    <span class="chip">Technical Support &amp; Troubleshooting</span>
+                    <span class="chip">Incident Management</span>
+                    <span class="chip">Root Cause Analysis</span>
+                    <span class="chip">Stakeholder Communication</span>
+                    <span class="chip">Process Automation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ====================================================================
+           DOWN NODE [0, -1] - BUILDER LAB, CREATOR BRAND & DIRECT CONNECT
+           ==================================================================== -->
+      <section class="spatial-node node-down" data-coord="0,-1" aria-label="Down Node Builder Lab and Direct Connect">
+        <article class="node-shell">
+          <div class="node-eyebrow">[0, -1] // INDEPENDENT BUILDS &amp; CONTACT</div>
+          <h2 class="node-title">Builder Lab, Creator Brand &amp; Direct Connect</h2>
+
+          <div class="builds-grid">
+            <a class="build-card" href="https://isairamkumar.com" target="_blank" rel="noopener noreferrer">
+              <div class="build-top">
+                <span class="build-name">isairamkumar.com</span>
+                <span class="build-arrow">↗ Visit</span>
+              </div>
+              <p class="build-desc">Personal Engineering &amp; Operations Portfolio - system architecture, operations case notes, and interactive builds.</p>
+            </a>
+
+            <!-- Update href below with your exact GitHub profile URL if desired -->
+            <a class="build-card" href="https://github.com/isairamkumar" target="_blank" rel="noopener noreferrer">
+              <div class="build-top">
+                <span class="build-name">GitHub</span>
+                <span class="build-arrow">↗ Repos</span>
+              </div>
+              <p class="build-desc">Lightweight web apps, Google Apps Script workflows &amp; zero-APK Progressive Web Apps (PWAs).</p>
+            </a>
+
+            <a class="build-card" href="https://itssairam.me" target="_blank" rel="noopener noreferrer">
+              <div class="build-top">
+                <span class="build-name">itssairam.me</span>
+                <span class="build-arrow">↗ Read</span>
+              </div>
+              <p class="build-desc">Minimalist Human Psychology Editorial Series - crisp essays on clarity, discipline, and mental models.</p>
+            </a>
+
+            <!-- Update href below with your exact LinkedIn profile URL if desired -->
+            <a class="build-card" href="https://www.linkedin.com/in/isairamkumar" target="_blank" rel="noopener noreferrer">
+              <div class="build-top">
+                <span class="build-name">LinkedIn</span>
+                <span class="build-arrow">↗ Connect</span>
+              </div>
+              <p class="build-desc">Professional Network - IT operations leadership, enterprise database engineering, and cloud computing.</p>
+            </a>
+          </div>
+
+          <div class="contact-console">
+            <div class="contact-details">
+              <span class="contact-kicker">Direct Contact &amp; Action Console</span>
+              <div class="contact-items">
+                <span><strong>Location:</strong> Bhubaneswar, Odisha, India</span>
+                <span><strong>Phone:</strong> <a href="tel:+917504541161">+91-750-454-1161</a></span>
+                <span><strong>Email:</strong> <a href="mailto:itsairamkumar@gmail.com">itsairamkumar@gmail.com</a></span>
+                <span class="ist-pill"><span class="pulse-dot" style="width:6px;height:6px;" aria-hidden="true"></span><span id="ist-clock">IST --:--:--</span></span>
+              </div>
+            </div>
+
+            <div class="contact-actions">
+              <button type="button" class="btn-editorial btn-outline-inv" id="copy-email-btn">
+                <span aria-hidden="true">⧉</span>
+                <span id="copy-email-label">Copy Email</span>
+              </button>
+              <a
+                class="btn-editorial btn-crimson"
+                href="./A_Sairam_Kumar_Patro_Resume_v2_Nov_28_2026.pdf"
+                download="A_Sairam_Kumar_Patro_Resume_v2_Nov_28_2026.pdf"
+                id="download-resume-btn"
+              >
+                <span aria-hidden="true">↓</span>
+                <span>Download Resume (PDF)</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    /* ========================================================================
+       SPATIAL 2D PORTFOLIO ENGINE - VANILLA JS (ZERO EXTERNAL FRAMEWORKS)
+       ======================================================================== */
+    (() => {
+      'use strict';
+
+      // Node registry keyed by "x,y" where +Y is UP and -Y is DOWN
+      const NODES = {
+        '0,0':  { x: 0,  y: 0,  code: 'HUB',    hash: 'hub',    label: 'Command Hub',            routeId: null },
+        '-1,0': { x: -1, y: 0,  code: 'OPS',    hash: 'ops',    label: 'Ops & CBT Roots',        routeId: 'left' },
+        '1,0':  { x: 1,  y: 0,  code: 'DEV/DB', hash: 'dev-db', label: 'Dev, DB & Security',     routeId: 'right' },
+        '0,1':  { x: 0,  y: 1,  code: 'CLOUD',  hash: 'cloud',  label: 'Cloud, Analytics & Edu', routeId: 'up' },
+        '0,-1': { x: 0,  y: -1, code: 'LAB',    hash: 'lab',    label: 'Builder Lab & Contact',  routeId: 'down' }
+      };
+
+      const HASH_TO_COORD = Object.fromEntries(
+        Object.entries(NODES).map(([coord, info]) => [info.hash, coord])
+      );
+
+      const PARALLAX_FACTOR = 0.32;
+      const DRAG_THRESHOLD_PX = 8;
+      const SWIPE_SNAP_RATIO = 0.18;
+      const VELOCITY_BOOST_MS = 140;
+      const WHEEL_COOLDOWN_MS = 820;
+
+      // DOM References
+      const viewport = document.getElementById('viewport');
+      const canvas = document.getElementById('spatial-canvas');
+      const parallaxBg = document.getElementById('parallax-bg');
+      const avatarFrame = document.getElementById('avatar-frame');
+      const hudCoord = document.getElementById('hud-coord');
+      const radarCoord = document.getElementById('radar-coord');
+      const radarName = document.getElementById('radar-name');
+      const radarExplored = document.getElementById('radar-explored');
+      const toastEl = document.getElementById('toast');
+
+      const edgeButtons = {
+        up:    document.getElementById('edge-up'),
+        down:  document.getElementById('edge-down'),
+        left:  document.getElementById('edge-left'),
+        right: document.getElementById('edge-right')
+      };
+
+      const routeLines = {
+        left:  document.getElementById('route-left'),
+        right: document.getElementById('route-right'),
+        up:    document.getElementById('route-up'),
+        down:  document.getElementById('route-down')
+      };
+
+      const radarLines = {
+        left:  document.getElementById('radar-line-left'),
+        right: document.getElementById('radar-line-right'),
+        up:    document.getElementById('radar-line-up'),
+        down:  document.getElementById('radar-line-down')
+      };
+
+      // Application State
+      const state = {
+        x: 0,
+        y: 0,
+        sfxEnabled: true,
+        theme: 'light',
+        visited: new Set(['0,0']),
+        celebratedAllVisited: false,
+        dragging: false,
+        pointerId: null,
+        pointerType: 'mouse',
+        scrollShell: null,
+        startX: 0,
+        startY: 0,
+        lastX: 0,
+        lastY: 0,
+        lastTime: 0,
+        vx: 0,
+        vy: 0,
+        movedBeyondThreshold: false,
+        lastWheelNavAt: 0,
+        cmdOpen: false,
+        cmdSelectedIdx: 0,
+        audioCtx: null,
+        toastTimer: null
+      };
+
+      /* ----------------------------------------------------------------------
+         SUBTLE WEB AUDIO UI CLICK SYNTHESIZER (NO EXTERNAL ASSETS NEEDED)
+         ---------------------------------------------------------------------- */
+      function playClickSound(pitch = 520, duration = 0.045) {
+        if (!state.sfxEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!state.audioCtx) state.audioCtx = new AudioCtx();
+          if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+
+          const now = state.audioCtx.currentTime;
+          const osc = state.audioCtx.createOscillator();
+          const gain = state.audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(pitch, now);
+          osc.frequency.exponentialRampToValueAtTime(pitch * 0.65, now + duration);
+
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (_) {
+          // Audio playback blocked or unsupported; ignore gracefully
+        }
+      }
+
+      /* ----------------------------------------------------------------------
+         COORDINATE & TRANSFORM CALCULATIONS
+         ---------------------------------------------------------------------- */
+      function getCanvasOffsetFor(nx, ny) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        // Grid col = nx + 1, row = 1 - ny
+        return {
+          tx: -(nx + 1) * vw,
+          ty: -(1 - ny) * vh
+        };
+      }
+
+      function applyTransforms(tx, ty, animate = true) {
+        canvas.classList.toggle('is-animated', animate);
+        parallaxBg.classList.toggle('is-animated', animate);
+
+        canvas.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+        parallaxBg.style.transform = `translate3d(${tx * PARALLAX_FACTOR}px, ${ty * PARALLAX_FACTOR}px, 0)`;
+      }
+
+      function formatCoord(nx, ny) {
+        const sx = nx > 0 ? `+${nx}` : `${nx}`;
+        const sy = ny > 0 ? `+${ny}` : `${ny}`;
+        return `[ ${sx}, ${sy} ]`;
+      }
+
+      /* ----------------------------------------------------------------------
+         AVATAR DIRECTIONAL ORIENTATION
+         ---------------------------------------------------------------------- */
+      function orientAvatar(dx, dy) {
+        if (!avatarFrame) return;
+        const rx = dy * 14;
+        const ry = dx * 14;
+        const mx = dx * 5;
+        const my = -dy * 5;
+        avatarFrame.style.transform = `translate3d(${mx}px, ${my}px, 0) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+
+      let glideTimer = null;
+
+      function animateNodeMetrics(coordKey) {
+        const nodeEl = document.querySelector(`.spatial-node[data-coord="${coordKey}"]`);
+        if (!nodeEl) return;
+
+        nodeEl.querySelectorAll('[data-count]').forEach((el) => {
+          const target = Number(el.dataset.count);
+          if (!Number.isFinite(target)) return;
+          const start = performance.now();
+          const duration = 680;
+          function tick(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+
+        nodeEl.querySelectorAll('[data-count-range]').forEach((el) => {
+          const [a, b] = el.dataset.countRange.split(',').map(Number);
+          const start = performance.now();
+          const duration = 680;
+          function tick(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = `${Math.round(a * eased)}–${Math.round(b * eased)}`;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         NAVIGATION, HASH DEEP-LINKING & HUD SYNCHRONIZATION
+         ---------------------------------------------------------------------- */
+      function goToNode(nx, ny, { silent = false, skipHash = false, highlightSelector = null, fromTour = false } = {}) {
+        const key = `${nx},${ny}`;
+        const target = NODES[key];
+        if (!target) return false;
+
+        if (!fromTour && state.tourActive) {
+          stopTour();
+        }
+
+        const prevX = state.x;
+        const prevY = state.y;
+        const changed = prevX !== nx || prevY !== ny;
+
+        state.x = nx;
+        state.y = ny;
+        state.visited.add(key);
+
+        if (changed) {
+          document.body.classList.add('is-gliding');
+          clearTimeout(glideTimer);
+          glideTimer = setTimeout(() => document.body.classList.remove('is-gliding'), 540);
+        }
+
+        const { tx, ty } = getCanvasOffsetFor(nx, ny);
+        applyTransforms(tx, ty, true);
+
+        if (!skipHash && window.location.hash !== `#${target.hash}`) {
+          try {
+            history.replaceState(null, '', `#${target.hash}`);
+          } catch (_) {
+            window.location.hash = target.hash;
+          }
+        }
+
+        // Tilt avatar subtly toward navigation vector, then settle at Hub
+        if (changed) {
+          const dirX = Math.sign(nx - prevX) || nx;
+          const dirY = Math.sign(ny - prevY) || ny;
+          orientAvatar(dirX, dirY);
+          if (nx === 0 && ny === 0) {
+            setTimeout(() => {
+              if (state.x === 0 && state.y === 0 && !state.dragging) orientAvatar(0, 0);
+            }, 650);
+          }
+          if (!silent) playClickSound(nx === 0 && ny === 0 ? 440 : 580);
+        } else {
+          orientAvatar(0, 0);
+        }
+
+        syncHUD(target);
+        if (changed) animateNodeMetrics(key);
+
+        if (state.visited.size === 5 && !state.celebratedAllVisited) {
+          state.celebratedAllVisited = true;
+          setTimeout(() => showToast('5/5 Spatial Coordinates Explored'), 420);
+        }
+
+        if (highlightSelector) {
+          const matchEl = document.querySelector(highlightSelector);
+          if (matchEl) {
+            matchEl.classList.remove('is-search-match');
+            void matchEl.offsetWidth;
+            matchEl.classList.add('is-search-match');
+            setTimeout(() => matchEl.classList.remove('is-search-match'), 1600);
+          }
+        }
+
+        return true;
+      }
+
+      function stepDirection(dx, dy) {
+        const nextX = state.x + dx;
+        const nextY = state.y + dy;
+        if (NODES[`${nextX},${nextY}`]) {
+          goToNode(nextX, nextY);
+          return true;
+        }
+        // Subtle elastic boundary nudge if moving outside the 5-node cross map
+        const base = getCanvasOffsetFor(state.x, state.y);
+        applyTransforms(base.tx - dx * 28, base.ty + dy * 28, true);
+        setTimeout(() => applyTransforms(base.tx, base.ty, true), 120);
+        playClickSound(280, 0.03);
+        return false;
+      }
+
+      function syncHUD(activeNode) {
+        const { x, y, code, routeId } = activeNode;
+        const coordText = formatCoord(x, y);
+
+        hudCoord.textContent = coordText;
+        radarCoord.textContent = `[${x > 0 ? '+' + x : x},${y > 0 ? '+' + y : y}]`;
+        radarName.textContent = code;
+        if (radarExplored) radarExplored.textContent = `${state.visited.size}/5`;
+
+        // Active & visited states on spatial nodes, dock buttons & mini-map dots
+        const activeKey = `${x},${y}`;
+        document.querySelectorAll('.spatial-node').forEach((el) => {
+          el.classList.toggle('is-current', el.dataset.coord === activeKey);
+        });
+        document.querySelectorAll('.dock-btn').forEach((el) => {
+          el.classList.toggle('is-active', el.dataset.nav === activeKey);
+        });
+        document.querySelectorAll('.radar-node-btn').forEach((el) => {
+          el.classList.toggle('is-active', el.dataset.nav === activeKey);
+          el.classList.toggle('is-visited', state.visited.has(el.dataset.nav));
+        });
+
+        // Highlight active circuit paths
+        Object.entries(routeLines).forEach(([dir, el]) => {
+          el.classList.toggle('is-active', dir === routeId);
+        });
+        Object.entries(radarLines).forEach(([dir, el]) => {
+          el.classList.toggle('is-active', dir === routeId);
+        });
+
+        // Update 4 floating edge buttons with valid next destination labels
+        updateEdgeButton(edgeButtons.left,  NODES[`${x - 1},${y}`], '←');
+        updateEdgeButton(edgeButtons.right, NODES[`${x + 1},${y}`], '→');
+        updateEdgeButton(edgeButtons.up,    NODES[`${x},${y + 1}`], '↑');
+        updateEdgeButton(edgeButtons.down,  NODES[`${x},${y - 1}`], '↓');
+      }
+
+      function updateEdgeButton(btn, neighbor, arrowChar) {
+        if (!neighbor) {
+          btn.classList.add('is-hidden');
+          btn.dataset.target = '';
+          return;
+        }
+        btn.classList.remove('is-hidden');
+        btn.dataset.target = `${neighbor.x},${neighbor.y}`;
+        const labelEl = btn.querySelector('.edge-label');
+        if (labelEl) labelEl.textContent = neighbor.label;
+        const arrowEl = btn.querySelector('.edge-arrow');
+        if (arrowEl) arrowEl.textContent = arrowChar;
+      }
+
+      /* ----------------------------------------------------------------------
+         COMMAND PALETTE (CTRL+K / CMD+K / '/') - INSTANT SEARCH & JUMP
+         ---------------------------------------------------------------------- */
+      const cmdBackdrop = document.getElementById('cmd-backdrop');
+      const cmdInput = document.getElementById('cmd-input');
+      const cmdResults = document.getElementById('cmd-results');
+      const cmdOpenBtn = document.getElementById('cmd-open-btn');
+
+      const COMMAND_INDEX = [
+        { title: 'Command Hub - Overview & Bio', sub: '11 Years IT Infrastructure → Software, DB & Cyber Defence', badge: '[0, 0]', keywords: 'hub home summary bio sairam', action: () => goToNode(0, 0) },
+        { title: 'The Ground & CBT Ops Era (2015–2024)', sub: '10–15 Exam Centres · Automated Attendance · Multi-City CBT', badge: '[-1, 0]', keywords: 'ops cbt exam centre attendance escalation manpower eduquity', action: () => goToNode(-1, 0) },
+        { title: 'Software, 18 Databases & Ransomware Defence', sub: '10-Yr App Rebuild · 1 Day → ~1 Hour · Incident Investigation', badge: '[+1, 0]', keywords: 'software database 18 ransomware c# .net asp.net security telemetry', action: () => goToNode(1, 0) },
+        { title: 'Software Development & Modernisation', sub: 'UI & Reporting Rebuild · 3 Done, 2 Active Sessions', badge: '[+1, 0]', keywords: 'ui reporting custom reports client features modernisation', action: () => goToNode(1, 0, { highlightSelector: '[data-pillar="software"]' }) },
+        { title: 'Database Administration (18 Departments)', sub: 'MS SQL Server (2008 R2–2019), SSMS, MySQL, Oracle, RBAC', badge: '[+1, 0]', keywords: 'sql server ssms mysql oracle schema permissions backup recovery', action: () => goToNode(1, 0, { highlightSelector: '[data-pillar="database"]' }) },
+        { title: 'Ransomware Incident Investigation', sub: 'Source & Entry-Point Tracing · Architecture Hardening', badge: '[+1, 0]', keywords: 'ransomware forensics attack vector telemetry security hardening', action: () => goToNode(1, 0, { highlightSelector: '[data-pillar="ransomware"]' }) },
+        { title: 'Cloud Mastery, Analytics & Academics', sub: 'MCA Cloud Computing · BCA · Brainwave SQL · Tata iQ Forage', badge: '[0, +1]', keywords: 'mca bca manipal berhampur brainwave forage tata iq cloud power bi looker studio', action: () => goToNode(0, 1) },
+        { title: 'Core Technical Skills (All 5 Domains)', sub: 'Infra, DB, Full-Stack Dev, BI/Analytics & IT Operations', badge: '[0, +1]', keywords: 'windows server active directory iis vmware linux ftp sonicwall excel sheets mis', action: () => goToNode(0, 1, { highlightSelector: '.tech-matrix' }) },
+        { title: 'Builder Lab, Creator Brand & Direct Connect', sub: 'isairamkumar.com · GitHub PWAs · itssairam.me · LinkedIn', badge: '[0, -1]', keywords: 'github linkedin portfolio itssairam psychology pwa apps script contact phone', action: () => goToNode(0, -1) },
+        { title: 'Action: Copy Email Address', sub: 'itsairamkumar@gmail.com', badge: 'ACTION', keywords: 'copy email mail gmail contact', action: () => document.getElementById('copy-email-btn').click() },
+        { title: 'Action: Download Resume (PDF)', sub: 'A_Sairam_Kumar_Patro_Resume_v2_Nov_28_2026.pdf', badge: 'PDF', keywords: 'download resume cv pdf', action: () => document.getElementById('download-resume-btn').click() },
+        { title: 'Action: Toggle Dark / Light Editorial Mode', sub: 'Switch editorial canvas palette', badge: 'THEME', keywords: 'dark light theme mode toggle', action: () => document.getElementById('theme-toggle').click() }
+      ];
+
+      let filteredCommands = COMMAND_INDEX;
+
+      function renderCommandResults(query = '') {
+        const q = query.trim().toLowerCase();
+        filteredCommands = q
+          ? COMMAND_INDEX.filter((item) =>
+              `${item.title} ${item.sub} ${item.keywords}`.toLowerCase().includes(q)
+            )
+          : COMMAND_INDEX;
+
+        if (state.cmdSelectedIdx >= filteredCommands.length) {
+          state.cmdSelectedIdx = 0;
+        }
+
+        cmdResults.innerHTML = '';
+        if (filteredCommands.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'cmd-item-sub';
+          empty.style.padding = '16px 14px';
+          empty.textContent = 'No matching spatial nodes, skills, or actions found.';
+          cmdResults.appendChild(empty);
+          return;
+        }
+
+        filteredCommands.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `cmd-item${idx === state.cmdSelectedIdx ? ' is-selected' : ''}`;
+          btn.setAttribute('role', 'option');
+          btn.innerHTML = `
+            <div>
+              <div class="cmd-item-title">${item.title}</div>
+              <div class="cmd-item-sub">${item.sub}</div>
+            </div>
+            <span class="cmd-item-badge">${item.badge}</span>
+          `;
+          btn.addEventListener('click', () => executeCommand(idx));
+          cmdResults.appendChild(btn);
+        });
+      }
+
+      function executeCommand(idx) {
+        const cmd = filteredCommands[idx];
+        if (!cmd) return;
+        closeCommandPalette();
+        cmd.action();
+      }
+
+      function openCommandPalette() {
+        state.cmdOpen = true;
+        state.cmdSelectedIdx = 0;
+        cmdBackdrop.classList.add('is-open');
+        cmdBackdrop.setAttribute('aria-hidden', 'false');
+        cmdInput.value = '';
+        renderCommandResults('');
+        playClickSound(660, 0.035);
+        requestAnimationFrame(() => cmdInput.focus());
+      }
+
+      function closeCommandPalette() {
+        state.cmdOpen = false;
+        cmdBackdrop.classList.remove('is-open');
+        cmdBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      cmdOpenBtn.addEventListener('click', openCommandPalette);
+      cmdBackdrop.addEventListener('click', (e) => {
+        if (e.target === cmdBackdrop) closeCommandPalette();
+      });
+      cmdInput.addEventListener('input', () => {
+        state.cmdSelectedIdx = 0;
+        renderCommandResults(cmdInput.value);
+      });
+
+      /* ----------------------------------------------------------------------
+         5+ NAVIGATION INPUTS: KEYBOARD, DRAG/SWIPE, WHEEL, EDGE HUD, RADAR, DOCK
+         ---------------------------------------------------------------------- */
+      // 1. Keyboard: Arrow keys, WASD, Home/Esc + Command Palette (Ctrl/Cmd+K, '/')
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          state.cmdOpen ? closeCommandPalette() : openCommandPalette();
+          return;
+        }
+
+        if (state.cmdOpen) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeCommandPalette();
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (filteredCommands.length) {
+              state.cmdSelectedIdx = (state.cmdSelectedIdx + 1) % filteredCommands.length;
+              renderCommandResults(cmdInput.value);
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (filteredCommands.length) {
+              state.cmdSelectedIdx = (state.cmdSelectedIdx - 1 + filteredCommands.length) % filteredCommands.length;
+              renderCommandResults(cmdInput.value);
+            }
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            executeCommand(state.cmdSelectedIdx);
+          }
+          return;
+        }
+
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+        if (e.key === '/') {
+          e.preventDefault();
+          openCommandPalette();
+          return;
+        }
+
+        switch (e.key) {
+          case 'ArrowLeft':
+          case 'a':
+          case 'A':
+            e.preventDefault();
+            stepDirection(-1, 0);
+            break;
+          case 'ArrowRight':
+          case 'd':
+          case 'D':
+            e.preventDefault();
+            stepDirection(1, 0);
+            break;
+          case 'ArrowUp':
+          case 'w':
+          case 'W':
+            e.preventDefault();
+            stepDirection(0, 1);
+            break;
+          case 'ArrowDown':
+          case 's':
+          case 'S':
+            e.preventDefault();
+            stepDirection(0, -1);
+            break;
+          case 'Home':
+          case 'Escape':
+            e.preventDefault();
+            goToNode(0, 0);
+            break;
+        }
+      });
+
+      // Trackpad / Mouse Wheel spatial glide with inner-card scroll awareness
+      viewport.addEventListener('wheel', (e) => {
+        if (state.cmdOpen) return;
+        const shell = e.target.closest('.node-shell');
+        if (shell && shell.scrollHeight > shell.clientHeight + 2 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          const atTop = shell.scrollTop <= 1 && e.deltaY < 0;
+          const atBottom = shell.scrollTop + shell.clientHeight >= shell.scrollHeight - 1 && e.deltaY > 0;
+          if (!atTop && !atBottom) return;
+        }
+
+        const now = performance.now();
+        if (now - state.lastWheelNavAt < WHEEL_COOLDOWN_MS) return;
+
+        const absX = Math.abs(e.deltaX);
+        const absY = Math.abs(e.deltaY);
+        if (Math.max(absX, absY) < 28) return;
+
+        state.lastWheelNavAt = now;
+        if (absX > absY) {
+          stepDirection(e.deltaX > 0 ? 1 : -1, 0);
+        } else {
+          stepDirection(0, e.deltaY > 0 ? -1 : 1);
+        }
+      }, { passive: true });
+
+      // 2. Click-and-Drag / Touch-Swipe with Momentum Snapping
+      function isInteractiveTarget(target) {
+        return Boolean(target.closest('a, button, [role="button"], .node-dock, #top-left-hud, #radar-minimap, .edge-hud'));
+      }
+
+      viewport.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 && e.pointerType === 'mouse') return;
+        if (isInteractiveTarget(e.target)) return;
+
+        state.dragging = true;
+        state.pointerId = e.pointerId;
+        state.pointerType = e.pointerType;
+        state.scrollShell = e.target.closest('.node-shell');
+        state.startX = e.clientX;
+        state.startY = e.clientY;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        state.lastTime = performance.now();
+        state.vx = 0;
+        state.vy = 0;
+        state.movedBeyondThreshold = false;
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!state.dragging || e.pointerId !== state.pointerId) return;
+
+        const dx = e.clientX - state.startX;
+        const dy = e.clientY - state.startY;
+        const now = performance.now();
+        const dt = Math.max(8, now - state.lastTime);
+
+        state.vx = (e.clientX - state.lastX) / dt;
+        state.vy = (e.clientY - state.lastY) / dt;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        state.lastTime = now;
+
+        if (!state.movedBeyondThreshold && Math.hypot(dx, dy) > DRAG_THRESHOLD_PX) {
+          // Allow inner vertical scrolling on overflowed mobile cards before triggering spatial swipe
+          const shell = state.scrollShell;
+          if (state.pointerType === 'touch' && shell && shell.scrollHeight > shell.clientHeight + 2) {
+            const isVertical = Math.abs(dy) > Math.abs(dx);
+            const canScrollDown = dy < 0 && (shell.scrollTop + shell.clientHeight < shell.scrollHeight - 2);
+            const canScrollUp = dy > 0 && shell.scrollTop > 2;
+            if (isVertical && (canScrollDown || canScrollUp)) {
+              state.dragging = false;
+              state.pointerId = null;
+              return;
+            }
+          }
+          state.movedBeyondThreshold = true;
+          document.body.classList.add('is-dragging');
+        }
+
+        if (!state.movedBeyondThreshold) return;
+
+        // Apply elastic dampening when dragging toward non-existent coordinates
+        const dampX = (!NODES[`${state.x - Math.sign(dx)},${state.y}`] && Math.abs(dx) > 10) ? 0.28 : 0.92;
+        const dampY = (!NODES[`${state.x},${state.y + Math.sign(dy)}`] && Math.abs(dy) > 10) ? 0.28 : 0.92;
+
+        const base = getCanvasOffsetFor(state.x, state.y);
+        applyTransforms(base.tx + dx * dampX, base.ty + dy * dampY, false);
+
+        // Live subtle avatar orientation during drag on Hub
+        if (state.x === 0 && state.y === 0) {
+          orientAvatar(-Math.sign(dx) * 0.7, Math.sign(dy) * 0.7);
+        }
+      });
+
+      function endDrag(e) {
+        if (!state.dragging || e.pointerId !== state.pointerId) return;
+
+        const wasDrag = state.movedBeyondThreshold;
+        state.dragging = false;
+        state.pointerId = null;
+        document.body.classList.remove('is-dragging');
+
+        if (!wasDrag) return;
+
+        const totalDx = e.clientX - state.startX;
+        const totalDy = e.clientY - state.startY;
+        const projectedX = totalDx + state.vx * VELOCITY_BOOST_MS;
+        const projectedY = totalDy + state.vy * VELOCITY_BOOST_MS;
+
+        const threshX = window.innerWidth * SWIPE_SNAP_RATIO;
+        const threshY = window.innerHeight * SWIPE_SNAP_RATIO;
+
+        let stepX = 0;
+        let stepY = 0;
+
+        if (Math.abs(projectedX) >= Math.abs(projectedY)) {
+          if (Math.abs(projectedX) > threshX) {
+            // Dragging right (+projectedX) reveals the Left node (-1)
+            stepX = projectedX > 0 ? -1 : 1;
+          }
+        } else if (Math.abs(projectedY) > threshY) {
+          // Dragging down (+projectedY) reveals the Up node (+1)
+          stepY = projectedY > 0 ? 1 : -1;
+        }
+
+        if (stepX !== 0 || stepY !== 0) {
+          if (!stepDirection(stepX, stepY)) {
+            goToNode(state.x, state.y, { silent: true });
+          }
+        } else {
+          goToNode(state.x, state.y, { silent: true });
+        }
+      }
+
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
+
+      // 3, 4 & 5: Edge HUD Buttons, Radar Mini-Map, Signposts & Bottom Dock
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const [nx, ny] = el.dataset.nav.split(',').map(Number);
+          goToNode(nx, ny);
+        });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const [nx, ny] = el.dataset.nav.split(',').map(Number);
+            goToNode(nx, ny);
+          }
+        });
+      });
+
+      Object.values(edgeButtons).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!btn.dataset.target) return;
+          const [nx, ny] = btn.dataset.target.split(',').map(Number);
+          goToNode(nx, ny);
+        });
+      });
+
+      // Signpost hover subtly tilts Center Hub avatar toward destination
+      document.querySelectorAll('.signpost-btn').forEach((btn) => {
+        btn.addEventListener('mouseenter', () => {
+          const dir = btn.dataset.dir;
+          if (dir === 'left')  orientAvatar(-1, 0);
+          if (dir === 'right') orientAvatar(1, 0);
+          if (dir === 'up')    orientAvatar(0, 1);
+          if (dir === 'down')  orientAvatar(0, -1);
+        });
+        btn.addEventListener('mouseleave', () => {
+          if (state.x === 0 && state.y === 0) orientAvatar(0, 0);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         THEME TOGGLE, SOUND TOGGLE, COPY EMAIL & TOAST FEEDBACK
+         ---------------------------------------------------------------------- */
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 2400);
+      }
+
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const themeIcon = document.getElementById('theme-icon');
+
+      function setTheme(theme) {
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        themeLabel.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        themeIcon.textContent = theme === 'dark' ? '☀' : '◐';
+        try { localStorage.setItem('sairam-spatial-theme', theme); } catch (_) {}
+      }
+
+      themeToggle.addEventListener('click', () => {
+        playClickSound(640, 0.035);
+        setTheme(state.theme === 'light' ? 'dark' : 'light');
+      });
+
+      const sfxToggle = document.getElementById('sfx-toggle');
+      const sfxLabel = document.getElementById('sfx-label');
+      sfxToggle.addEventListener('click', () => {
+        state.sfxEnabled = !state.sfxEnabled;
+        sfxToggle.setAttribute('aria-pressed', String(state.sfxEnabled));
+        sfxLabel.textContent = state.sfxEnabled ? 'SFX On' : 'SFX Off';
+        if (state.sfxEnabled) playClickSound(680, 0.04);
+      });
+
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyEmailLabel = document.getElementById('copy-email-label');
+      copyEmailBtn.addEventListener('click', async () => {
+        const email = 'itsairamkumar@gmail.com';
+        playClickSound(720, 0.045);
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const tmp = document.createElement('textarea');
+            tmp.value = email;
+            tmp.style.position = 'fixed';
+            tmp.style.opacity = '0';
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            tmp.remove();
+          }
+          copyEmailLabel.textContent = 'Copied!';
+          showToast('Email copied: itsairamkumar@gmail.com');
+          setTimeout(() => { copyEmailLabel.textContent = 'Copy Email'; }, 2000);
+        } catch (_) {
+          showToast('Email: itsairamkumar@gmail.com');
+        }
+      });
+
+      document.getElementById('download-resume-btn').addEventListener('click', () => {
+        playClickSound(600, 0.05);
+        showToast('Downloading A_Sairam_Kumar_Patro_Resume_v2_Nov_28_2026.pdf');
+      });
+
+      /* ----------------------------------------------------------------------
+         POINTER SPOTLIGHT SHEEN, HUB AVATAR TRACKING & DOMAIN FOCUS FILTER
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('.signpost-btn, .build-card, .metric-card, .dossier-block').forEach((card) => {
+        card.classList.add('spotlight-card');
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // Gentle cursor-tracking tilt for Center Hub avatar when resting on [0, 0]
+      viewport.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || state.dragging || state.x !== 0 || state.y !== 0) return;
+        if (e.target.closest('.signpost-btn')) return;
+        const nx = (e.clientX / window.innerWidth - 0.5) * 1.1;
+        const ny = -(e.clientY / window.innerHeight - 0.5) * 1.1;
+        orientAvatar(nx, ny);
+      });
+
+      // Domain Focus Filter pills on Right Node [+1, 0]
+      const focusPills = document.querySelectorAll('.focus-pill');
+      const rightPillars = document.querySelectorAll('#right-dossier-grid .dossier-block');
+      focusPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const focus = pill.dataset.focus;
+          playClickSound(610, 0.035);
+          focusPills.forEach((p) => p.classList.toggle('is-active', p === pill));
+          rightPillars.forEach((block) => {
+            block.classList.toggle('is-dimmed', focus !== 'all' && block.dataset.pillar !== focus);
+          });
+        });
+      });
+
+      // Stagger chip pop delays inside Up Node [0, +1]
+      document.querySelectorAll('.node-up .chip').forEach((chip, idx) => {
+        chip.style.animationDelay = `${Math.min(idx * 18, 420)}ms`;
+      });
+
+      // Kinetic Role Morph Ticker on Center Hub [0, 0]
+      const roleMorphEl = document.getElementById('hub-role-morph');
+      const ROLE_TITLES = [
+        'IT Infrastructure & CBT Operations Leader',
+        'Full-Stack .NET & SQL Application Builder',
+        '18-Department Database Architect',
+        'Ransomware Telemetry & Cyber Defender'
+      ];
+      let roleIdx = 0;
+      if (roleMorphEl) {
+        setInterval(() => {
+          if (state.x !== 0 || state.y !== 0) return;
+          roleMorphEl.classList.add('is-swapping');
+          setTimeout(() => {
+            roleIdx = (roleIdx + 1) % ROLE_TITLES.length;
+            roleMorphEl.textContent = ROLE_TITLES[roleIdx];
+            roleMorphEl.classList.remove('is-swapping');
+          }, 260);
+        }, 3200);
+      }
+
+      // Live Bhubaneswar IST Clock on Down Node [0, -1]
+      const istClockEl = document.getElementById('ist-clock');
+      function updateISTClock() {
+        if (!istClockEl) return;
+        try {
+          const ist = new Date().toLocaleTimeString('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+          istClockEl.textContent = `IST ${ist}`;
+        } catch (_) {}
+      }
+      updateISTClock();
+      setInterval(updateISTClock, 1000);
+
+      // Guided 2D Spatial Auto-Tour
+      const tourToggle = document.getElementById('tour-toggle');
+      const tourLabel = document.getElementById('tour-label');
+      const tourIcon = document.getElementById('tour-icon');
+      const tourProgress = document.getElementById('tour-progress');
+      const TOUR_SEQUENCE = [[-1, 0], [1, 0], [0, 1], [0, -1], [0, 0]];
+      const TOUR_STEP_MS = 4200;
+      state.tourActive = false;
+      let tourTimer = null;
+      let tourStepIdx = 0;
+
+      function runTourStep() {
+        if (!state.tourActive) return;
+        if (tourStepIdx >= TOUR_SEQUENCE.length) {
+          stopTour(true);
+          showToast('Guided Spatial Tour Complete');
+          return;
+        }
+        const [nx, ny] = TOUR_SEQUENCE[tourStepIdx];
+        goToNode(nx, ny, { fromTour: true });
+        tourStepIdx += 1;
+
+        if (tourProgress) {
+          tourProgress.style.transition = 'none';
+          tourProgress.style.width = `${((tourStepIdx - 1) / TOUR_SEQUENCE.length) * 100}%`;
+          requestAnimationFrame(() => {
+            tourProgress.style.transition = `width ${TOUR_STEP_MS}ms linear`;
+            tourProgress.style.width = `${(tourStepIdx / TOUR_SEQUENCE.length) * 100}%`;
+          });
+        }
+
+        tourTimer = setTimeout(runTourStep, TOUR_STEP_MS);
+      }
+
+      function stopTour(completed = false) {
+        if (!state.tourActive) return;
+        state.tourActive = false;
+        clearTimeout(tourTimer);
+        tourToggle.classList.remove('is-touring');
+        tourToggle.setAttribute('aria-pressed', 'false');
+        tourLabel.textContent = 'Tour';
+        tourIcon.textContent = '▶';
+        if (tourProgress) {
+          tourProgress.classList.remove('is-active');
+          if (!completed) tourProgress.style.width = '0%';
+        }
+      }
+
+      tourToggle.addEventListener('click', () => {
+        if (state.tourActive) {
+          playClickSound(420, 0.04);
+          stopTour();
+          showToast('Auto-Tour Paused');
+          return;
+        }
+        playClickSound(660, 0.05);
+        state.tourActive = true;
+        tourStepIdx = 0;
+        tourToggle.classList.add('is-touring');
+        tourToggle.setAttribute('aria-pressed', 'true');
+        tourLabel.textContent = 'Stop';
+        tourIcon.textContent = '■';
+        if (tourProgress) tourProgress.classList.add('is-active');
+        showToast('Starting Guided 2D Spatial Tour');
+        runTourStep();
+      });
+
+      /* ----------------------------------------------------------------------
+         INITIALIZATION, URL HASH ROUTING, RESIZE SNAP & PWA REGISTRATION
+         ---------------------------------------------------------------------- */
+      window.addEventListener('resize', () => {
+        const { tx, ty } = getCanvasOffsetFor(state.x, state.y);
+        applyTransforms(tx, ty, false);
+      });
+
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash.replace('#', '').toLowerCase();
+        const coord = HASH_TO_COORD[hash];
+        if (coord) {
+          const [nx, ny] = coord.split(',').map(Number);
+          if (nx !== state.x || ny !== state.y) {
+            goToNode(nx, ny, { skipHash: true });
+          }
+        }
+      });
+
+      try {
+        const savedTheme = localStorage.getItem('sairam-spatial-theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          setTheme(savedTheme);
+        }
+      } catch (_) {}
+
+      // Initial snap (respecting URL hash like #ops, #dev-db, #cloud, #lab if provided)
+      const initialHash = window.location.hash.replace('#', '').toLowerCase();
+      const initialCoord = HASH_TO_COORD[initialHash] || '0,0';
+      const [initX, initY] = initialCoord.split(',').map(Number);
+      state.x = initX;
+      state.y = initY;
+      state.visited.add(initialCoord);
+      const initial = getCanvasOffsetFor(initX, initY);
+      applyTransforms(initial.tx, initial.ty, false);
+      syncHUD(NODES[initialCoord]);
+
+      setTimeout(() => {
+        document.body.classList.remove('is-entering');
+      }, 900);
+
+      // Register Service Worker on HTTP/HTTPS (GitHub Pages / PWA)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./assets/sairam.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
